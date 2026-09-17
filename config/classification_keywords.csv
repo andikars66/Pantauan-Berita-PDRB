@@ -1,8 +1,8 @@
 taxonomy_code,include_keywords,exclude_keywords,positive_keywords,negative_keywords
-LU.A,"sektor pertanian,ekonomi pertanian,hasil pertanian,produksi pertanian",,"produksi pertanian meningkat,panen meningkat","produksi pertanian menurun,kekeringan"
-LU.A.1,"usaha pertanian,petani,sentra pertanian",,,
-LU.A.1.a,"produksi padi,gagal panen,lahan sawah,padi,jagung,kedelai,gabah,panen,benih,pupuk,singkong,gandum,sawah","lele,ikan","panen raya,produksi padi meningkat,hasil panen meningkat","gagal panen,produksi padi turun,kekeringan,serangan hama"
-LU.A.1.b,"produksi hortikultura,petani sayur,panen cabai,bawang,cabai,tomat,sayur,kubis,melon,semangka,kangkung,bayam,wortel,hidroponik,mangga,jeruk,durian,pisang,rambutan,salak,duku,manggis,anggrek,buah,buah-buahan",,"panen melimpah,produksi hortikultura meningkat,harga cabai naik","gagal panen,produksi hortikultura turun,harga cabai anjlok"
+LU.A,"sektor pertanian,ekonomi pertanian,hasil pertanian,produksi pertanian",,"produksi pertanian meningkat,panen meningkat, panen","produksi pertanian menurun,kekeringan, kemarau"
+LU.A.1,"usaha pertanian,petani,sentra pertanian",,bantuan,
+LU.A.1.a,"produksi padi,gagal panen,lahan sawah,padi,jagung,kedelai,gabah,panen,benih,pupuk,singkong,gandum,sawah","lele,ikan, tembakau","panen raya,produksi padi meningkat,hasil panen meningkat","gagal panen,produksi padi turun,kekeringan,serangan hama"
+LU.A.1.b,"produksi hortikultura,petani sayur,panen cabai,bawang,cabai,tomat,sayur,kubis,melon,semangka,kangkung,bayam,wortel,hidroponik,mangga,jeruk,durian,pisang,rambutan,salak,duku,manggis,anggrek,buah,buah-buahan",,"panen melimpah,produksi hortikultura meningkat,harga cabai naik, panen","gagal panen,produksi hortikultura turun,harga cabai anjlok"
 LU.A.1.c,"produksi perkebunan,perkebunan tembakau,petani kopi,tebu,kapas,rami,nilam,sereh,jarak,rosela,kenaf,agave,abaka,sawit,karet,kopi,kakao,teh,lada,pala,cengkeh,kopra,cpo,perkebunan,tembakau",,"produksi meningkat,produksi perkebunan meningkat,harga tembakau naik","produksi menurun,produksi perkebunan turun,gagal panen"
 LU.A.1.d,"populasi ternak,peternak sapi,peternakan ayam,sapi,kambing,ayam,telur,daging,unggas,peternak,domba,babi,itik","kotoran,menu,makanan","populasi meningkat,populasi ternak meningkat,produksi telur meningkat","wabah ternak,kematian ternak,harga pakan naik"
 LU.A.1.e,"jasa pertanian,penyewaan alat pertanian,traktor,alsintan,penyuluh,bajak,cangkul,sabit,senapan,penangkaran",,,
