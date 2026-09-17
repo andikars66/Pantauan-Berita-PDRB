@@ -29,17 +29,34 @@ h1, h2, h3, p, label, button, input, textarea, select {
 }
 .product-header {
     display: flex; align-items: flex-start; justify-content: space-between;
-    gap: 24px; padding: 8px 0 8px 24px; margin: 8px 0 24px;
+    gap: 24px; padding: 12px 0 12px 24px; margin: 8px 0 24px;
     border-left: 6px solid var(--primary);
     background: var(--cream);
     border-radius: 0 12px 12px 0;
+}
+.institution-strip {
+    display: flex; align-items: center; gap: 12px; margin-bottom: 8px;
+}
+.bps-header-logo {
+    height: 38px; width: auto; object-fit: contain; flex-shrink: 0;
+}
+.institution-text {
+    display: flex; flex-direction: column; line-height: 1.25;
+}
+.institution-title {
+    font-size: 11px; font-weight: 700; letter-spacing: .06em;
+    color: #0093DD; text-transform: uppercase;
+}
+.institution-sub {
+    font-size: 13px; font-weight: 700; letter-spacing: .02em;
+    color: var(--text-primary);
 }
 .product-header h1 {
     margin: 0; padding: 0; font-size: 32px; line-height: 1.25;
     font-weight: 650; color: var(--text-primary); letter-spacing: -.02em;
 }
 .product-header p {
-    max-width: 640px; margin: 8px 0 0; font-size: 15px;
+    max-width: 640px; margin: 6px 0 0; font-size: 15px;
     line-height: 1.6; color: var(--text-on-neutral);
 }
 .credit-badge {
@@ -119,6 +136,35 @@ h1, h2, h3, p, label, button, input, textarea, select {
     background: var(--primary-hover); color: var(--text-on-action);
     border-color: var(--primary-hover);
 }
+.guide-tab-link {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 100%; min-height: 40px; padding: 0 12px;
+    background: var(--cream); color: var(--text-primary);
+    border: 1px solid #D9A477; border-radius: 8px;
+    font-weight: 500; font-size: 14px; text-decoration: none;
+    box-sizing: border-box;
+}
+.guide-tab-link:hover {
+    background: var(--soft-peach); border-color: var(--primary);
+    color: var(--text-primary);
+}
+.bps-footer {
+    margin-top: 48px; padding-top: 20px;
+    border-top: 1px solid var(--border);
+}
+.bps-footer-content {
+    display: flex; align-items: center; gap: 16px;
+    color: var(--text-secondary); font-size: 13px; line-height: 1.5;
+}
+.bps-footer-logo {
+    height: 32px; width: auto; opacity: .85; object-fit: contain; flex-shrink: 0;
+}
+.bps-footer-text strong {
+    color: var(--text-primary); font-size: 13px;
+}
+.bps-footer-text p {
+    margin: 2px 0 0; color: var(--text-secondary); font-size: 12px;
+}
 .st-key-run_button button {
     min-height: 44px; border-radius: 8px; font-weight: 650;
     background: var(--primary); color: var(--text-on-action); border: 1px solid var(--primary);
@@ -165,6 +211,7 @@ hr { border-color: var(--border); }
     }
     [data-testid="stMetric"] { min-height: 88px; padding: 16px; }
     [data-testid="stTabs"] [role="tablist"] { gap: 16px; }
+    .bps-footer-content { flex-direction: column; align-items: flex-start; gap: 8px; }
 }
 
 [data-testid="stPopoverBody"] {

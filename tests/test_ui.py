@@ -86,10 +86,31 @@ def test_result_ui_has_cards_tabs_and_split_dimension_tables():
     assert len(app.multiselect) == 4
     download_labels = [button.label for button in app.get("download_button")]
     assert download_labels == [
+        "📥 Unduh Panduan (PDF)",
         "Download Lapangan Usaha",
         "Download Pengeluaran",
         "Download Raw Result",
     ]
+
+
+def test_buku_panduan_expander_and_download():
+    app = AppTest.from_file(Path(__file__).parents[1] / "app.py").run(timeout=30)
+    assert not app.exception
+    guide_expanders = [e for e in app.expander if "Buku Panduan" in e.label]
+    assert len(guide_expanders) == 1
+    assert not guide_expanders[0].proto.expanded
+    guide_buttons = [b for b in app.get("download_button") if "Panduan" in b.label]
+    assert len(guide_buttons) == 1
+    assert any("Panduan_Penggunaan_Tukang_Koran.pdf" in item.value for item in app.markdown)
+
+
+def test_bps_branding_elements():
+    app = AppTest.from_file(Path(__file__).parents[1] / "app.py").run(timeout=30)
+    assert not app.exception
+    assert any("Badan Pusat Statistik" in item.value for item in app.markdown)
+    assert any("Kabupaten Lombok Tengah" in item.value for item in app.markdown)
+    assert any("bps-header-logo" in item.value for item in app.markdown)
+    assert any("bps-footer" in item.value for item in app.markdown)
 
 
 def test_source_checkboxes_and_credit_badge():

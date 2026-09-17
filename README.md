@@ -89,6 +89,18 @@ Blok **Parameter pencarian** menyediakan checkbox **Sumber berita** untuk Serper
 
 Tag **Credits left** menjumlahkan `balance` dari `GET https://google.serper.dev/account` untuk seluruh API key berbeda yang dikonfigurasi (key identik yang terulang dihitung sekali). Pemeriksaan memakai maksimal tiga request bersamaan, timeout terbatas, dan cache per session selama lima menit yang diperbarui pada interaksi berikutnya atau setelah pencarian Serper. Tidak ada key atau respons akun mentah yang ditampilkan/disimpan dalam cache. Jika salah satu saldo gagal diperiksa, total ditampilkan **Tidak tersedia**, disertai jumlah key yang berhasil diperiksa. Tanpa key, tag menampilkan 0 dengan keterangan konfigurasi belum tersedia. Angka merupakan saldo saat pemeriksaan terakhir, sehingga penggunaan dari aplikasi lain dapat membuatnya berubah.
 
-## Tampilan
+## Tampilan dan Buku Panduan
 
-Tukang Koran menggunakan panel putih di atas latar netral, aksen oranye solid, dan font sistem tanpa unduhan font. Token warna dan CSS responsif dipusatkan di `static/styles.css`; `.streamlit/config.toml` mencerminkan warna dasar untuk widget dan tabel bawaan Streamlit. Layout maksimum 1120 px; layar kecil menyusun kolom secara vertikal dan tabel tetap dapat digeser horizontal. Outline gelap menandai keyboard focus. Teks tombol utama memakai warna gelap agar kontras di atas oranye tetap terbaca.
+Tukang Koran menggunakan panel putih di atas latar netral, aksen oranye solid, dan font sistem tanpa unduhan font. Token warna dan CSS responsif dipusatkan di `static/styles.css`; `.streamlit/config.toml` mencerminkan warna dasar untuk widget dan tabel bawaan Streamlit serta mengaktifkan static serving (`enableStaticServing = true`). Layout maksimum 1120 px; layar kecil menyusun kolom secara vertikal dan tabel tetap dapat digeser horizontal. Outline gelap menandai keyboard focus. Teks tombol utama memakai warna gelap agar kontras di atas oranye tetap terbaca.
+
+Pada bagian atas antarmuka (tepat di bawah header aplikasi), tersedia **📖 Buku Panduan Penggunaan** dalam bentuk panel yang dapat dilipat/disembunyikan (`st.expander(expanded=False)`). Dokumen bersumber dari `static/Panduan_Penggunaan_Tukang_Koran.pdf`. Ketika dibuka, pengguna dapat:
+- Mengunduh file PDF secara langsung melalui tombol unduh.
+- Membuka file PDF pada tab peramban baru.
+- Membaca pratinjau dokumen secara langsung melalui penampil PDF tersemat (*embedded viewer*).
+
+## Identitas Instansi (BPS Kabupaten Lombok Tengah)
+
+Aplikasi menyematkan identitas resmi **Badan Pusat Statistik (khususnya BPS Kabupaten Lombok Tengah)**:
+- **Header:** Lambang resmi BPS (SVG 3 warna) disertai teks identitas instansi *Badan Pusat Statistik Kabupaten Lombok Tengah* di samping judul *Tukang Koran*.
+- **Buku Panduan:** Penandaan instansi pada informasi berkas panduan operasional.
+- **Footer:** Catatan institusional di bagian bawah antarmuka yang menegaskan tujuan aplikasi untuk mendukung kompilasi dan analisis fenomena PDRB (Lapangan Usaha & Pengeluaran) di BPS Kabupaten Lombok Tengah.

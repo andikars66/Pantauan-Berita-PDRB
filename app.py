@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import base64
 import logging
 import hashlib
 from time import monotonic
@@ -33,6 +34,82 @@ def inject_styles() -> None:
 @st.cache_data(show_spinner=False)
 def get_config() -> AppConfig:
     return load_config(PROJECT_ROOT / "config")
+
+
+@st.cache_data(show_spinner=False)
+def load_guide_pdf_bytes() -> bytes | None:
+    path = PROJECT_ROOT / "static" / "Panduan_Penggunaan_Tukang_Koran.pdf"
+    if path.exists():
+        return path.read_bytes()
+    return None
+
+
+@st.cache_data(show_spinner=False)
+def load_bps_logo_base64() -> str:
+    path = PROJECT_ROOT / "static" / "bps_logo.svg"
+    if path.exists():
+        return base64.b64encode(path.read_bytes()).decode("utf-8")
+    return ""
+
+
+def render_footer(logo_b64: str) -> None:
+    logo_img = (
+        f'<img src="data:image/svg+xml;base64,{logo_b64}" alt="Logo BPS" class="bps-footer-logo" />'
+        if logo_b64
+        else ""
+    )
+    st.markdown(
+        f"""
+        <footer class="bps-footer">
+            <div class="bps-footer-content">
+                {logo_img}
+                <div class="bps-footer-text">
+                    <strong>Badan Pusat Statistik Kabupaten Lombok Tengah</strong>
+                    <p>Sistem Pemantauan Fenomena Berita PDRB · Disusun untuk mendukung kompilasi dan analisis Produk Domestik Regional Bruto (Lapangan Usaha & Pengeluaran).</p>
+                </div>
+            </div>
+        </footer>
+        """,
+        unsafe_allow_html=True,
+    )
+
+
+def render_guide() -> None:
+    pdf_bytes = load_guide_pdf_bytes()
+    with st.expander("📖 Buku Panduan Penggunaan", expanded=False):
+        if pdf_bytes:
+            col_dl, col_link, col_info = st.columns([1.2, 1.2, 2.6])
+            with col_dl:
+                st.download_button(
+                    "📥 Unduh Panduan (PDF)",
+                    data=pdf_bytes,
+                    file_name="Panduan_Penggunaan_Tukang_Koran.pdf",
+                    mime="application/pdf",
+                    key="download_guide_pdf",
+                    use_container_width=True,
+                )
+            with col_link:
+                st.markdown(
+                    '<a class="guide-tab-link" href="app/static/Panduan_Penggunaan_Tukang_Koran.pdf" target="_blank">'
+                    'Buka di Tab Baru ↗</a>',
+                    unsafe_allow_html=True,
+                )
+            with col_info:
+                file_size_kb = len(pdf_bytes) / 1024
+                st.caption(f"Panduan operasional · BPS Kabupaten Lombok Tengah · {file_size_kb:.0f} KB")
+
+            base64_pdf = base64.b64encode(pdf_bytes).decode("utf-8")
+            pdf_display = (
+                f'<iframe src="data:application/pdf;base64,{base64_pdf}" '
+                f'width="100%" height="700" type="application/pdf" '
+                f'style="border: 1px solid var(--border); border-radius: 8px; margin-top: 12px;">'
+                f'<p>Browser Anda tidak mendukung pratinjau PDF langsung. '
+                f'<a href="app/static/Panduan_Penggunaan_Tukang_Koran.pdf" target="_blank">Klik di sini untuk membuka PDF</a>.</p>'
+                f'</iframe>'
+            )
+            st.markdown(pdf_display, unsafe_allow_html=True)
+        else:
+            st.info("File buku panduan belum tersedia di static/Panduan_Penggunaan_Tukang_Koran.pdf.")
 
 
 def get_serper_keys() -> list[str]:
@@ -259,13 +336,20 @@ def render_results(result: dict) -> None:
 
 
 def app() -> None:
-    st.set_page_config(page_title="Tukang Koran", page_icon="📰", layout="centered")
+    st.set_page_config(page_title="Tukang Koran — BPS Kabupaten Lombok Tengah", page_icon="📰", layout="centered")
     inject_styles()
     try:
         config = get_config()
     except ConfigError as exc:
         st.error(f"Konfigurasi tidak valid: {exc}")
         st.stop()
+
+    logo_b64 = load_bps_logo_base64()
+    logo_img = (
+        f'<img src="data:image/svg+xml;base64,{logo_b64}" alt="Logo BPS" class="bps-header-logo" />'
+        if logo_b64
+        else ""
+    )
 
     credits = get_credit_summary(get_serper_keys())
     credit_value = f'{credits["total"]:,}' if credits["total"] is not None else "Tidak tersedia"
@@ -275,6 +359,13 @@ def app() -> None:
         f"""
         <header class="product-header">
             <div>
+                <div class="institution-strip">
+                    {logo_img}
+                    <div class="institution-text">
+                        <span class="institution-title">Badan Pusat Statistik</span>
+                        <span class="institution-sub">Kabupaten Lombok Tengah</span>
+                    </div>
+                </div>
                 <h1>Tukang Koran</h1>
                 <p>Telusur Kabar Aktivitas Ekonomi Regional — Koleksi, Kategorisasi, dan Analisis PDRB</p>
             </div>
@@ -288,6 +379,9 @@ def app() -> None:
         st.caption(f'Sisa kredit belum lengkap: {credits["checked_keys"]}/{credits["configured_keys"]} key berhasil diperiksa.')
     elif not credits["configured_keys"]:
         st.caption("API key Serper belum dikonfigurasi.")
+
+    render_guide()
+
     today = today_wita()
     period_options = [
         (year, quarter)
@@ -366,6 +460,8 @@ def app() -> None:
         render_results(st.session_state["run_result"])
     else:
         st.info("Pilih periode, minimal satu kategori dan sumber berita, lalu mulai pencarian.")
+
+    render_footer(logo_b64)
 
 
 if __name__ == "__main__":
