@@ -273,7 +273,7 @@ def render_dimension_results(result: dict, dimension: str, title: str) -> None:
 
 
 def render_summary_cards(result: dict) -> None:
-    st.markdown('<h2 class="panel-heading">Ringkasan hasil</h2>', unsafe_allow_html=True)
+    st.markdown('<h2 class="panel-heading">📊 Ringkasan Hasil</h2>', unsafe_allow_html=True)
     metric_names = list(result["summary"])
     for group in (metric_names[:4], metric_names[4:]):
         columns = st.columns(len(group))
@@ -285,11 +285,11 @@ def render_summary_cards(result: dict) -> None:
 def render_results(result: dict) -> None:
     status = result["metadata"]["status"]
     if status == "Selesai":
-        st.success("Proses selesai")
+        st.success("✅ Proses pengumpulan dan klasifikasi berita selesai.")
     elif status == "Selesai dengan peringatan":
-        st.warning("Proses selesai dengan peringatan. Periksa tab Status Sumber.")
+        st.warning("⚠️ Proses selesai dengan peringatan. Periksa tab Status Sumber.")
     else:
-        st.error("Proses gagal. Periksa tab Status Sumber.")
+        st.error("❌ Proses gagal. Periksa tab Status Sumber.")
 
     render_summary_cards(result)
     main_tab, raw_tab, status_tab = st.tabs(["Hasil Utama", "Raw Result", "Status Sumber"])
@@ -389,21 +389,21 @@ def app() -> None:
         for quarter in available_quarters(year, today)
     ]
     with st.container(border=True, key="parameter_panel"):
-        st.markdown('<h2 class="panel-heading">Parameter pencarian</h2>', unsafe_allow_html=True)
+        st.markdown('<h2 class="panel-heading">⚙️ Parameter Pencarian</h2>', unsafe_allow_html=True)
         period_column, lu_column, exp_column = st.columns([.82, 1.1, 1.1])
         with period_column:
-            st.markdown("**Periode**")
+            st.markdown("**🗓️ Periode**")
             year, quarter = st.selectbox(
                 "Periode", period_options, index=len(period_options) - 1,
                 format_func=lambda value: f"T{value[1]} {value[0]} ({QUARTER_LABELS[value[1]]})",
                 label_visibility="collapsed",
             )
         with lu_column:
-            lu = render_taxonomy_dropdown("LU", "Lapangan Usaha", config)
+            lu = render_taxonomy_dropdown("LU", "🏷️ Lapangan Usaha", config)
         with exp_column:
-            exp = render_taxonomy_dropdown("EXP", "Pengeluaran", config)
+            exp = render_taxonomy_dropdown("EXP", "🏷️ Pengeluaran", config)
 
-        st.markdown("**Sumber berita**")
+        st.markdown("**🌐 Sumber Berita**")
         source_options = [("serper", "Serper")] + [
             (row.id, row.name) for row in config.portals[config.portals["active"]].itertuples()
         ]
@@ -418,8 +418,8 @@ def app() -> None:
         start_date, end_date = quarter_bounds(year, quarter, today)
         selected = lu + exp
         st.markdown(
-            f'<div class="period-note">{start_date:%d %b %Y} – {end_date:%d %b %Y} &nbsp;·&nbsp; '
-            f'{len(selected)} kategori dipilih</div>',
+            f'<div class="period-note">📅 <strong>{start_date:%d %b %Y} – {end_date:%d %b %Y}</strong> &nbsp;·&nbsp; '
+            f'<span>{len(selected)} kategori dipilih</span></div>',
             unsafe_allow_html=True,
         )
         run_column, _ = st.columns([1, 2])
