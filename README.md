@@ -89,18 +89,27 @@ Blok **Parameter pencarian** menyediakan checkbox **Sumber berita** untuk Serper
 
 Tag **Credits left** menjumlahkan `balance` dari `GET https://google.serper.dev/account` untuk seluruh API key berbeda yang dikonfigurasi (key identik yang terulang dihitung sekali). Pemeriksaan memakai maksimal tiga request bersamaan, timeout terbatas, dan cache per session selama lima menit yang diperbarui pada interaksi berikutnya atau setelah pencarian Serper. Tidak ada key atau respons akun mentah yang ditampilkan/disimpan dalam cache. Jika salah satu saldo gagal diperiksa, total ditampilkan **Tidak tersedia**, disertai jumlah key yang berhasil diperiksa. Tanpa key, tag menampilkan 0 dengan keterangan konfigurasi belum tersedia. Angka merupakan saldo saat pemeriksaan terakhir, sehingga penggunaan dari aplikasi lain dapat membuatnya berubah.
 
-## Tampilan dan Buku Panduan
+## Tampilan dan Desain Sistem
 
-Tukang Koran menggunakan panel putih di atas latar netral, aksen oranye solid, dan font sistem tanpa unduhan font. Token warna dan CSS responsif dipusatkan di `static/styles.css`; `.streamlit/config.toml` mencerminkan warna dasar untuk widget dan tabel bawaan Streamlit serta mengaktifkan static serving (`enableStaticServing = true`). Layout maksimum 1120 px; layar kecil menyusun kolom secara vertikal dan tabel tetap dapat digeser horizontal. Outline gelap menandai keyboard focus. Teks tombol utama memakai warna gelap agar kontras di atas oranye tetap terbaca.
+Tukang Koran mengadopsi identitas visual modern berbasis standar institusi **Badan Pusat Statistik (BPS)** dengan palet warna bersih, kontras tinggi, dan hierarki visual yang terstruktur:
+- **Latar Belakang:** Slate 50 netral (`#F8FAFC`) dengan gradien lembut bernuansa biru keperakan.
+- **Aksen Utama & Tombol:** Royal Blue BPS (`#005FB8`) bergradien ke `#004C99`, tombol utama memakai teks putih bersih (`#FFFFFF`) dengan efek elevasi dinamis (*hover & active states*).
+- **Kartu & Kontainer:** Kontainer putih murni (`#FFFFFF`) dengan radius 14 px, border halus (`#E2E8F0`), dan elevasi bayangan lembut (*soft shadow*).
+- **Aksen Indikator Sentimen:** Hijau Zamrud (`#10B981`) untuk sentimen Positif, Merah Koral (`#EF4444`) untuk sentimen Negatif, dan Slate Baja (`#64748B`) untuk Netral.
+- **Responsif & Tipografi:** Layout responsif hingga maksimum 1120 px dengan transisi kolom pada layar kecil, font sistem sans-serif modern berkecepatan muat instan tanpa ketergantungan CDN eksternal, serta fokus keyboard yang ramah aksesibilitas.
+- **Konfigurasi Tema:** Token visual dipusatkan di `static/styles.css` dan dikonfigurasikan di `.streamlit/config.toml` (termasuk `enableStaticServing = true` untuk aset statis dan dokumen panduan).
 
-Pada bagian atas antarmuka (tepat di bawah header aplikasi), tersedia **📖 Buku Panduan Penggunaan** dalam bentuk panel yang dapat dilipat/disembunyikan (`st.expander(expanded=False)`). Dokumen bersumber dari `static/Panduan_Penggunaan_Tukang_Koran.pdf`. Ketika dibuka, pengguna dapat:
-- Mengunduh file PDF secara langsung melalui tombol unduh.
-- Membuka file PDF pada tab peramban baru.
-- Membaca pratinjau dokumen secara langsung melalui penampil PDF tersemat (*embedded viewer*).
+## Buku Panduan Penggunaan
+
+Pada bagian atas antarmuka (tepat di bawah header aplikasi), tersedia **📖 Buku Panduan Penggunaan** dalam bentuk panel yang dapat diciutkan/dibuka (*collapsible expander*, default tertutup). Dokumen panduan bersumber dari `static/Panduan_Penggunaan_Tukang_Koran.pdf`. Ketika dibuka, pengguna dapat:
+- Mengunduh file PDF panduan langsung ke perangkat lokal melalui tombol unduh.
+- Membuka file PDF pada tab peramban baru untuk membaca dengan tampilan penuh.
+- Membaca pratinjau dokumen langsung di dalam aplikasi melalui penampil PDF tersemat (*embedded viewer* responsif).
 
 ## Identitas Instansi (BPS Kabupaten Lombok Tengah)
 
-Aplikasi menyematkan identitas resmi **Badan Pusat Statistik (khususnya BPS Kabupaten Lombok Tengah)**:
-- **Header:** Lambang resmi BPS (SVG 3 warna) disertai teks identitas instansi *Badan Pusat Statistik Kabupaten Lombok Tengah* di samping judul *Tukang Koran*.
-- **Buku Panduan:** Penandaan instansi pada informasi berkas panduan operasional.
-- **Footer:** Catatan institusional di bagian bawah antarmuka yang menegaskan tujuan aplikasi untuk mendukung kompilasi dan analisis fenomena PDRB (Lapangan Usaha & Pengeluaran) di BPS Kabupaten Lombok Tengah.
+Aplikasi mengintegrasikan identitas resmi **Badan Pusat Statistik (khususnya BPS Kabupaten Lombok Tengah)** di seluruh elemen utama:
+- **Header:** Lambang resmi BPS (vektor SVG 3 warna: Biru, Hijau, Oranye) bersanding dengan badge instansi *Badan Pusat Statistik Kabupaten Lombok Tengah*, judul *Tukang Koran*, subjudul peruntukan analisis PDRB, serta badge status kuota Serper real-time.
+- **Panel Parameter:** Tata letak modular berikon tematik (`⚙️ Parameter Pencarian`, `🗓️ Periode Analisis`, `🏷️ Klasifikasi Taxonomy PDRB`, `🌐 Sumber Berita`) dengan selektor hierarkis berbasis popover dan badge ringkasan periode.
+- **Buku Panduan:** Penandaan instansi dan pedoman teknis operasional bagi analis PDRB.
+- **Footer:** Catatan atribusi resmi di bagian bawah halaman untuk mendukung kompilasi dan analisis fenomena ekonomi PDRB (Lapangan Usaha & Pengeluaran) di BPS Kabupaten Lombok Tengah.

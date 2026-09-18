@@ -895,56 +895,64 @@ Tidak menemukan berita bukan error.
 
 # 21. UI / UX
 
-Aplikasi hanya satu halaman.
+Aplikasi satu halaman yang bersih, modern, dan profesional dengan mengusung identitas visual Badan Pusat Statistik (BPS Kabupaten Lombok Tengah).
 
-## 21.1 Header
+## 21.1 Header & Identitas Instansi
 
-Tampilkan:
+Header aplikasi dirancang responsif dengan elemen identitas resmi:
 
-**Pantauan Berita PDRB Lombok Tengah**
+1. **Logo BPS:** Lambang resmi Badan Pusat Statistik (SVG 3 warna: Biru, Hijau, Oranye) berukuran proporsional.
+2. **Badge Instansi (Eyebrow):** `BADAN PUSAT STATISTIK KABUPATEN LOMBOK TENGAH` dengan aksen latar biru muda halus dan teks biru primer.
+3. **Judul Aplikasi:** `Tukang Koran` (Heading 1).
+4. **Subjudul/Tagline:**
+   > Telusur Kabar Aktivitas Ekonomi Regional — Koleksi, Kategorisasi, dan Analisis PDRB
+5. **Serper Credit Status Pill:** Badge visual di sisi kanan atas header yang menampilkan sisa saldo Serper API (`Credits left: <jumlah>`), tersinkronisasi otomatis dengan kuota key yang aktif dan ter-cache aman per sesi.
 
-Subjudul singkat:
+## 21.2 Buku Panduan Penggunaan
 
-> Mengumpulkan dan mengklasifikasikan berita ekonomi berdasarkan Lapangan Usaha dan Pengeluaran.
+Tepat di bawah header, tersedia panel panduan operasional dalam bentuk kontainer yang dapat diciutkan/dibuka (`st.expander("📖 Buku Panduan Penggunaan", expanded=False)`) agar tidak memakan ruang kerja utama:
+- Dokumen panduan bersumber dari berkas lokal `static/Panduan_Penggunaan_Tukang_Koran.pdf`.
+- Menyediakan tombol download langsung (`st.download_button`).
+- Menyediakan tautan buka di tab peramban baru (`target="_blank"` memanfaatkan `enableStaticServing`).
+- Menyediakan penampil PDF tersemat (*embedded viewer* menggunakan `<iframe>` responsif).
 
-Hindari teks teknis berlebihan.
+## 21.3 Panel Parameter & Input
 
-## 21.2 Panel Input
+Dikelompokkan dalam kontainer kartu putih bersih dengan pengelompokan modular berikon:
 
-Urutan:
+1. **`⚙️ Parameter Pencarian`**: Kontainer kartu utama untuk seluruh parameter input.
+2. **`🗓️ Periode Analisis`**:
+   - Pilihan `Tahun` dan `Triwulan` secara berdampingan.
+   - Dynamic period badge yang menampilkan rentang tanggal kalender (contoh: `Periode: 1 Jul 2026 s.d. 30 Sep 2026`).
+3. **`🏷️ Klasifikasi Taxonomy PDRB`**:
+   - Dua tombol popover terpisah: `📊 Pilih Lapangan Usaha` dan `💰 Pilih Pengeluaran`.
+   - Counter badge yang menampilkan jumlah item terpilih secara real-time.
+   - Kontrol hierarki intuitif: tombol `Pilih Semua` dan `Hapus Semua`.
+   - Indentasi hierarkis: Parent checkbox otomatis memilih descendant-nya, child tetap dapat dipilih/dibatalkan secara individual. Kode dan label resmi BPS ditampilkan jelas.
+4. **`🌐 Sumber Berita`**:
+   - Checkbox pilihan multi-sumber (Serper Google Search dan seluruh portal berita lokal yang aktif di `portals.csv`).
+   - Default semua sumber terpilih.
+5. **`🚀 Mulai Pencarian & Analisis`**:
+   - Tombol aksi utama (lebar penuh) dengan warna BPS Royal Blue.
+   - Disabled apabila periode tidak valid, tidak ada taxonomy yang dipilih, atau tidak ada sumber berita yang dipilih.
+   - Mencegah double submit dan menampilkan indikator proses secara bertahap.
 
-1. Tahun
-2. Triwulan
-3. Lapangan Usaha
-4. Pengeluaran
-5. Tombol Mulai
+## 21.4 Desain Sistem & Tema Visual (BPS Modern Palette)
 
-### Taxonomy selector
+- **Latar Belakang:** Slate 50 (`#F8FAFC`) dengan gradasi lembut kebiruan.
+- **Warna Primer:** BPS Royal Blue (`#005FB8` ke `#004C99`) untuk aksi utama, tombol, dan sorotan.
+- **Warna Aksen:** Vibrant Cyan (`#0093DD`), Navy Deep (`#0A2540`).
+- **Kartu & Kontainer:** Putih murni (`#FFFFFF`) dengan sudut membulat (*border-radius* 14px), garis batas lembut (`#E2E8F0`), dan elevasi bayangan halus (*soft shadow*).
+- **Indikator Sentimen Dampak:**
+  - Positif: Hijau Zamrud (`#10B981`)
+  - Negatif: Merah Koral (`#EF4444`)
+  - Netral: Slate Baja (`#64748B`)
+- **Aksesibilitas & Tipografi:** Tipografi sistem sans-serif modern berkecepatan tinggi tanpa dependensi font eksternal, kontras warna yang memenuhi standar keterbacaan, dan fokus navigasi keyboard yang jelas.
 
-Gunakan tampilan hierarchy yang intuitif.
+## 21.5 Footer Institusional
 
-Requirement perilaku:
-
-- parent checkbox/select dapat memilih descendant;
-- child tetap selectable individual;
-- `Pilih Semua`
-- `Hapus Semua`
-- parent/child visually distinguishable dengan indentasi;
-- tampilkan kode + label.
-
-Tidak wajib memakai custom JS tree library jika dapat dibuat secara sederhana dengan komponen Streamlit.
-
-## 21.3 Tombol Mulai
-
-Disabled bila:
-
-- belum memilih periode valid; atau
-- tidak memilih taxonomy apa pun.
-
-Saat processing:
-
-- cegah double submit sebisa mungkin;
-- tampilkan progress.
+Menyematkan catatan atribusi resmi di bagian bawah antarmuka:
+> Aplikasi dikembangkan untuk mendukung kegiatan kompilasi dan analisis fenomena Produk Domestik Regional Bruto (PDRB) — BPS Kabupaten Lombok Tengah.
 
 ---
 
@@ -1313,6 +1321,10 @@ Gunakan struktur tipis seperti:
 ```text
 project/
 ├── app.py
+├── static/
+│   ├── bps_logo.svg
+│   ├── Panduan_Penggunaan_Tukang_Koran.pdf
+│   └── styles.css
 ├── config/
 │   ├── taxonomy.csv
 │   ├── serper_keywords.csv
@@ -1332,8 +1344,10 @@ project/
 │   ├── test_classifier.py
 │   ├── test_date_utils.py
 │   ├── test_taxonomy.py
-│   └── test_serper_pool.py
+│   ├── test_serper_pool.py
+│   └── test_ui.py
 ├── .streamlit/
+│   ├── config.toml
 │   └── secrets.toml.example
 ├── requirements.txt
 ├── README.md
@@ -1659,6 +1673,8 @@ Project dianggap selesai apabila:
 - [ ] raw Excel download bekerja;
 - [ ] hasil berada di session state dan filter tidak memicu re-scrape;
 - [ ] secret tidak bocor;
+- [ ] antarmuka responsif modern berbasis BPS Design System dengan identitas resmi BPS Kabupaten Lombok Tengah;
+- [ ] Buku Panduan Penggunaan terintegrasi (unduh, buka tab baru, dan penampil tersemat);
 - [ ] required unit tests lulus;
 - [ ] README selesai;
 - [ ] `.streamlit/secrets.toml.example` tersedia;
